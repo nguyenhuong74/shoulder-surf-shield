@@ -1,0 +1,72 @@
+{
+  "build": {
+    "appId": "dev.monglieu.shoulder-surf-shield",
+    "asar": true,
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "dist/**",
+      "src/**",
+      "node_modules/**",
+      "!node_modules/@smartspectra/node-sdk-*/**"
+    ],
+    "linux": {
+      "extraResources": [
+        {
+          "from": "node_modules/@smartspectra/node-sdk-linux-${arch}/",
+          "to": "smartspectra"
+        }
+      ]
+    },
+    "mac": {
+      "category": "public.app-category.utilities",
+      "extendInfo": {
+        "NSCameraUsageDescription": "Shoulder-Surf Shield uses the camera to detect your presence and lock your notes when you step away. Processing is on-device; no video is recorded."
+      },
+      "extraResources": [
+        {
+          "from": "node_modules/@smartspectra/node-sdk-darwin-${arch}/",
+          "to": "smartspectra"
+        }
+      ]
+    },
+    "productName": "Shoulder-Surf Shield",
+    "win": {
+      "extraResources": [
+        {
+          "from": "node_modules/@smartspectra/node-sdk-win32-${arch}/",
+          "to": "smartspectra"
+        }
+      ]
+    }
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "3.5.0",
+    "ws": "^8.18.0",
+    "jpeg-js": "^0.4.4"
+  },
+  "description": "Presence-locked laptop notes: auto-blur when you leave the webcam or a second person leans in, blink twice to unlock. Built on the Presage SmartSpectra SDK.",
+  "devDependencies": {
+    "cross-env": "^7.0.3",
+    "electron": "43.8.1",
+    "esbuild": "^0.25.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "main.js",
+  "name": "shoulder-surf-shield",
+  "private": true,
+  "scripts": {
+    "build": "esbuild renderer.js --bundle --outfile=dist/renderer.bundle.js --platform=browser --format=iife --log-level=warning",
+    "simulate": "node scripts/simulate.js",
+    "simulator": "npm run build && cross-env SHIELD_SIMULATOR=1 electron .",
+    "start": "npm run build && electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "demo": "node server/demo-server.js",
+    "demo:sim": "cross-env SHIELD_SIMULATOR=1 node server/demo-server.js"
+  },
+  "version": "0.1.0"
+}

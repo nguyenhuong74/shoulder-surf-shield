@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <!-- worker-src blob: is required by the SmartSpectra renderer SDK -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; worker-src 'self' blob:; style-src 'self'; img-src 'self' data:;" />
+  <title>Shoulder-Surf Shield</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🛡 Shoulder-Surf Shield</h1>
+    <span id="status-badge" class="badge unlocked">UNLOCKED</span>
+    <span id="source-badge" class="badge">idle</span>
+  </header>
+  <p class="tagline">
+    Your laptop notes blur and lock the moment you leave the webcam — or someone
+    leans in behind you. Come back and blink twice to unlock. Presence is proven
+    by a live face, breathing and pulse, measured on-device with the
+    Presage SmartSpectra SDK.
+  </p>
+
+  <main>
+    <section class="note-card">
+      <label for="secret-note">Secret note (demo content — edit freely)</label>
+      <div class="note-wrap">
+        <textarea id="secret-note" rows="9" spellcheck="false">Q4 launch codes — do not share
+• Staging admin: rotate Friday 09:00
+• Vendor contract renewal: $48,200, sign before Dec 30
+• Personal: passport renewal appointment Jan 12, 08:30
+• Idea: presence-locked notes for open-plan offices ☕</textarea>
+        <div id="blur-overlay">
+          <div class="lock-box">
+            <div class="lock-icon">🔒</div>
+            <h2 id="lock-title">Locked</h2>
+            <p id="lock-hint">Come back into frame, then blink twice to unlock</p>
+            <div id="blink-dots">○○</div>
+            <button id="unlock-manual" class="ghost">Unlock manually (accessibility fallback)</button>
+          </div>
+        </div>
+      </div>
+      <button id="lock-now" class="ghost">Lock now</button>
+    </section>
+
+    <aside>
+      <section class="panel vitals">
+        <h3>Live presence signals</h3>
+        <div class="vital"><span>Presence</span><strong id="presence-value">—</strong></div>
+        <div class="vital"><span>Pulse</span><strong id="pulse-value">—</strong></div>
+        <div class="vital"><span>Breathing</span><strong id="breathing-value">—</strong></div>
+        <p id="validation-hint" class="hint"></p>
+        <video id="camera-preview" class="hidden" autoplay muted playsinline></video>
+      </section>
+
+      <section class="panel">
+        <h3>Camera (SmartSpectra SDK)</h3>
+        <label class="consent">
+          <input type="checkbox" id="consent" />
+          I consent to camera processing on this device. Frames are processed
+          locally, never recorded or uploaded; only the API key is validated
+          online. Telemetry is disabled.
+        </label>
+        <input type="password" id="api-key" placeholder="SmartSpectra API key (or set SMARTSPECTRA_API_KEY)"
+               autocomplete="off" />
+        <div class="row">
+          <button id="start-camera">Start camera</button>
+          <button id="stop-camera" disabled>Stop</button>
+        </div>
+        <p class="hint">Free key: physiology.presagetech.com. The key is kept in
+          memory only — never saved to disk by this app.</p>
+      </section>
+
+      <section class="panel">
+        <h3>No camera handy?</h3>
+        <button id="start-simulator">Try the simulator</button>
+        <div id="simulator-panel" class="hidden">
+          <p class="hint">SIMULATOR — synthetic signals, no live measurement.</p>
+          <div class="row wrap">
+            <button id="sim-leave">🚶 Leave</button>
+            <button id="sim-return">🧑 Return</button>
+            <button id="sim-blink">😉 Blink</button>
+            <button id="sim-second">👀 Second person</button>
+            <button id="sim-second-leave">Second person leaves</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>Events</h3>
+        <ul id="event-log"></ul>
+      </section>
+    </aside>
+  </main>
+
+  <footer>
+    Anti-shoulder-surfing layer, not identity authentication and not a medical
+    device. Anyone sitting down and blinking can unlock it — it stops casual
+    reading, not a determined attacker. Pulse/breathing are wellness signals.
+  </footer>
+
+  <script src="dist/renderer.bundle.js"></script>
+</body>
+</html>
