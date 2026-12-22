@@ -1,0 +1,133 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto; max-width: 640px; padding: 12px 14px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #0f1420; color: #e8ecf4; line-height: 1.45;
+}
+header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+h1 { font-size: 1.25rem; margin: 0; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.badge {
+  font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+  padding: 4px 10px; border-radius: 999px; background: #2a3348; color: #cdd6ea;
+}
+.badge.unlocked { background: #14532d; color: #bbf7d0; }
+.badge.locked { background: #7f1d1d; color: #fecaca; }
+.badge.live { background: #1e3a8a; color: #bfdbfe; }
+.badge.simulator { background: #713f12; color: #fde68a; }
+.note-card, .panel {
+  background: #171e2e; border: 1px solid #26314a; border-radius: 14px;
+  padding: 12px; margin: 10px 0;
+}
+label { font-size: .85rem; color: #aab6cc; }
+.note-wrap { position: relative; margin-top: 8px; }
+textarea {
+  width: 100%; border-radius: 10px; border: 1px solid #26314a;
+  background: #0f1420; color: #e8ecf4; padding: 12px; font-size: 1rem;
+  font-family: ui-monospace, monospace; resize: none;
+}
+#blur-overlay {
+  position: absolute; inset: 0; border-radius: 10px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  background: rgba(15, 20, 32, .45);
+  display: none; align-items: center; justify-content: center; text-align: center;
+}
+#blur-overlay.visible { display: flex; }
+.lock-icon { font-size: 2rem; }
+#lock-title { margin: 4px 0; }
+#blink-dots { font-size: 1.6rem; letter-spacing: .3em; margin: 6px 0; }
+button {
+  background: #2563eb; color: #fff; border: 0; border-radius: 10px;
+  padding: 12px 18px; font-size: 1rem; font-weight: 600; cursor: pointer;
+  min-height: 48px;
+}
+button:disabled { opacity: .45; }
+button.ghost { background: transparent; border: 1px solid #3b4a6b; color: #cdd6ea; margin-top: 10px; }
+.row { display: flex; gap: 10px; margin-top: 10px; }
+.row.wrap { flex-wrap: wrap; }
+.row.wrap button { flex: 1 1 30%; }
+.hint { color: #8fa0bd; font-size: .85rem; }
+.consent { display: block; font-size: .9rem; color: #cdd6ea; }
+.consent input { width: 22px; height: 22px; vertical-align: middle; margin-right: 8px; }
+.hidden { display: none !important; }
+#event-log { list-style: none; margin: 0; padding: 0; font-size: .85rem; color: #aab6cc; }
+#event-log li { padding: 3px 0; border-bottom: 1px dashed #26314a; }
+footer { color: #7286a5; font-size: .8rem; margin: 18px 0 30px; }
+
+.record-banner {
+  border-radius: 14px; padding: 12px 14px; margin: 10px 0;
+  display: flex; flex-direction: column; gap: 4px;
+  border: 2px solid #713f12; background: #2a1f08; color: #fde68a;
+}
+.record-banner strong { font-size: 1.1rem; }
+.record-banner span { font-size: .92rem; }
+.record-banner.ready { border-color: #16a34a; background: #052e16; color: #bbf7d0; }
+
+/* Camera framing guide: the preview is the top card so the recorder
+   can see themselves, the banner and the note in one screen. The
+   capture canvas has the same 3:4 portrait aspect, so what the
+   guides show is exactly what the SDK receives. */
+.camera-card { padding: 10px; }
+.frame-wrap {
+  position: relative; margin: 0 auto;
+  width: min(100%, calc(44vh * 0.75));
+  aspect-ratio: 3 / 4;
+  max-height: 44vh;
+  border-radius: 12px; overflow: hidden;
+  background: #0a0e18;
+  border: 3px solid #7f1d1d;
+}
+.frame-wrap.zone-ok { border-color: #16a34a; }
+.frame-wrap.zone-quality { border-color: #d97706; }
+.frame-wrap.zone-out-of-zone { border-color: #d97706; }
+.frame-wrap.zone-multiple { border-color: #7f1d1d; }
+.frame-wrap.zone-absent { border-color: #475569; }
+#camera-preview {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transform: scaleX(-1);
+}
+.guide { position: absolute; pointer-events: none; }
+.guide span {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  font-size: .68rem; font-weight: 700; letter-spacing: .05em;
+  color: #fff; background: rgba(15, 20, 32, .65);
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.guide-face {
+  left: 23%; right: 23%; top: 5%; height: 44%;
+  border: 3px dashed rgba(255, 255, 255, .85);
+  border-radius: 50%;
+}
+.guide-face span { top: -12px; }
+.guide-chest {
+  left: 6%; right: 6%; top: 64%;
+  border-top: 3px dashed rgba(255, 255, 255, .7);
+}
+.guide-chest span { top: 6px; }
+.frame-placeholder {
+  position: absolute; inset: 0; display: flex;
+  align-items: center; justify-content: center; text-align: center;
+  color: #8fa0bd; font-size: .95rem; padding: 20px;
+}
+.lock-ribbon {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: rgba(127, 29, 29, .92); color: #fecaca;
+  font-weight: 800; text-align: center; padding: 10px;
+  font-size: 1.05rem; letter-spacing: .03em;
+}
+.frame-hint {
+  margin: 10px 2px 4px; font-size: 1.05rem; font-weight: 700;
+  color: #fde68a; min-height: 1.5em; text-align: center;
+}
+.frame-hint.ok { color: #bbf7d0; }
+.vitals-row {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  margin-top: 6px;
+}
+.vital {
+  background: #0f1420; border: 1px solid #26314a; border-radius: 10px;
+  padding: 8px 6px; text-align: center;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.vital span { font-size: .7rem; color: #8fa0bd; text-transform: uppercase; letter-spacing: .06em; }
+.vital strong { font-size: 1rem; font-variant-numeric: tabular-nums; }

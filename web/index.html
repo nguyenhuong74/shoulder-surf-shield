@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Shoulder-Surf Shield — phone demo</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>🛡 Shoulder-Surf Shield</h1>
+    <div class="badges">
+      <span id="status-badge" class="badge unlocked">UNLOCKED</span>
+      <span id="source-badge" class="badge">connecting…</span>
+    </div>
+  </header>
+
+  <div id="record-banner" class="record-banner waiting" role="status">
+    <strong id="record-banner-title">⏳ Not ready to record yet</strong>
+    <span id="record-banner-detail">Start the camera, fit your face in the oval with chest and shoulders visible, and wait for this to turn green.</span>
+  </div>
+
+  <section class="panel camera-card">
+    <div id="frame-wrap" class="frame-wrap zone-absent">
+      <video id="camera-preview" class="hidden" autoplay muted playsinline></video>
+      <div class="guide guide-face" aria-hidden="true"><span>face here</span></div>
+      <div class="guide guide-chest" aria-hidden="true"><span>chest &amp; shoulders below this line</span></div>
+      <div id="lock-ribbon" class="lock-ribbon hidden">🔒 LOCKED — note blurred</div>
+      <div id="frame-placeholder" class="frame-placeholder">
+        Camera preview appears here.<br />
+        Prop the phone at eye level, arm’s length away,<br />
+        light in front of your face.
+      </div>
+    </div>
+    <p id="validation-hint" class="frame-hint">Start the camera to see framing guidance.</p>
+    <div class="vitals-row">
+      <div class="vital"><span>Presence</span><strong id="presence-value">—</strong></div>
+      <div class="vital"><span>Pulse</span><strong id="pulse-value">—</strong></div>
+      <div class="vital"><span>Breathing</span><strong id="breathing-value">—</strong></div>
+      <div class="vital"><span>Blink</span><strong id="blink-value">—</strong></div>
+    </div>
+  </section>
+
+  <section class="note-card">
+    <label for="secret-note">Secret note (demo content)</label>
+    <div class="note-wrap">
+      <textarea id="secret-note" rows="5" spellcheck="false">Q4 launch codes — do not share
+• Staging admin: rotate Friday 09:00
+• Vendor contract renewal: $48,200, sign before Dec 30
+• Personal: passport renewal appointment Jan 12, 08:30
+• Idea: presence-locked notes for open-plan offices ☕</textarea>
+      <div id="blur-overlay">
+        <div class="lock-box">
+          <div class="lock-icon">🔒</div>
+          <h2 id="lock-title">Locked</h2>
+          <p id="lock-hint">Come back into frame, then blink twice to unlock</p>
+          <div id="blink-dots">○○</div>
+          <button id="unlock-manual" class="ghost">Unlock manually (accessibility fallback)</button>
+        </div>
+      </div>
+    </div>
+    <button id="lock-now" class="ghost">Lock now</button>
+  </section>
+
+  <section class="panel" id="camera-panel">
+    <h3>Phone camera</h3>
+    <label class="consent">
+      <input type="checkbox" id="consent" />
+      I consent to my phone camera frames being sent to the demo server
+      for this recording, where the SmartSpectra SDK measures presence,
+      blinking, breathing and pulse. Frames are processed in memory
+      only — never recorded, stored or shared. SDK telemetry is off.
+    </label>
+    <div class="row">
+      <button id="start-camera">Start camera</button>
+      <button id="stop-camera" disabled>Stop</button>
+    </div>
+    <p class="hint">One take: wait for the green READY banner, start screen
+      recording, sit still 5s, step out of frame (note locks), come back
+      and blink twice (unlocks), sit still 5s, stop recording.</p>
+  </section>
+
+  <section class="panel hidden" id="simulator-panel">
+    <h3>Simulator controls</h3>
+    <p class="hint">SIMULATOR — synthetic signals, no camera, no live measurement.</p>
+    <div class="row wrap">
+      <button data-sim="leave">🚶 Leave</button>
+      <button data-sim="return">🧑 Return</button>
+      <button data-sim="blink">😉 Blink</button>
+      <button data-sim="secondPersonArrives">👀 Second person</button>
+      <button data-sim="secondPersonLeaves">Second person leaves</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h3>Events</h3>
+    <ul id="event-log"></ul>
+  </section>
+
+  <footer>
+    Anti-shoulder-surfing layer, not identity authentication and not a
+    medical device. Anyone sitting down and blinking can unlock it — it
+    stops casual reading, not a determined attacker.
+  </footer>
+
+  <script src="/shield-core.js"></script>
+  <script src="/record-readiness.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
